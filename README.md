@@ -1,0 +1,76 @@
+# LocusConv
+
+Reproduction code for *Decomposing Poisson supervision on count graphs for chromatin boundary localization*.
+
+Which part of a contact count helps locate a boundary? We distinguish the choice of partners, the share of contacts at each endpoint and the total number of contacts in a block. Eight training objectives switch these terms on and off while keeping the encoder and structural targets fixed. A second example applies the same decomposition to a directed graph of airline routes.
+
+## Verify the main results
+
+Run these commands from the repository root. Python 3.11 or later is enough for the first two commands. They work offline and do not write output files.
+
+```bash
+python -B verify_release.py
+python -B core_check
+```
+
+The second command counts hits from 303,144 event rows, reconstructs 924 score rows across 11 chromosomes and two window sizes, and evaluates six months of flight forecasts with the reported coefficients. Add `--json` for the estimates. The expected results include the following values.
+
+| Comparison | Result |
+| --- | ---: |
+| Mean change in exact F1 when adding pair supervision, RPE, 250 kb | +3.7990 percentage points |
+| Same contrast, H9, 250 kb | +4.1188 percentage points |
+| H9 exact F1, normal regression / distance template / pairs + shares | 0.4081 / 0.3767 / 0.3510 |
+| Route loss per 1,000 records, independence / carry-forward at fixed margins | 107.903 / 1.109 |
+| Reduction in volume loss after month-length adjustment | 85.1% |
+
+The first two rows compare training objectives within one architecture. The third compares predictors in a second study.
+
+## Predict contacts
+
+Use Python 3.12 in a fresh environment. For a NumPy-only demonstration, install the minimal dependencies. For all later commands, install the full dependencies in a separate environment. A CPU build of PyTorch 2.11.0 works. Every run that accepts an output directory expects a new path.
+
+```bash
+python -m pip install -r requirements-minimal.txt
+python -B check.py --task demo --backend numpy --output "computed/numpy"
+```
+
+For PyTorch inference, the graph checks and the independent flight fit, run the following commands in the full environment.
+
+```bash
+python -m pip install -r requirements.txt
+python -B tests/test_integrity.py
+python -B check.py --task all --backend torch --output "computed/cpu"
+python -B predict.py demo/H9_chr21.npz "computed/h9.npz" --backend torch
+```
+
+The example uses the first supported 100-bin block of RPE chromosome 22 and H9 chromosome 21 in coordinate order. The inputs contain normal-state features. Nine frozen pairs + shares fits predict 2,919 and 2,294 contact pairs. For each seed, predictions are averaged across three folds in rate space. The output stores zero-based endpoint indices `pp`, rates for seeds `s7`, `s17` and `s29`, and their mean `mean3`. Rates are contacts per million per pair.
+
+`predict.py` reads the normal inputs and parameters. `check.py` compares all 20,852 output values with an independent reference from full-chromosome CPU inference. The tolerance is 2e−7 plus 2e−5 times the absolute reference value. Reports include exact agreement and numerical errors. For a separate GPU run, use `--task demo --backend cuda` with a compatible PyTorch build.
+
+## Recompute uncertainty and transfer comparisons
+
+The next commands use the supplied electronic tables. They need the full environment and no training checkpoints.
+
+```bash
+python -B replay_intervals.py --output "computed/intervals"
+python -B check.py --task transfer --tables Electronic_tables.zip --output "computed/transfer"
+python -B revision/extra_figures.py "computed/transfer" "computed/figures"
+```
+
+The interval command runs the original analysis in `legacy/nested_effects.py`. It resamples spatial groups within each chromosome 10,000 times and compares the 11 reconstructed tables against the archive. The 432 conditional effects and 108 mean effects include pointwise and simultaneous intervals. The transfer command checks graph dimensions, numerical projections, gradients, chronological forecasts, matched settings and chromosome omissions. The final command renders Figures S1 and S3.
+
+## What the files contain
+
+| File | Purpose |
+| --- | --- |
+| [revision/count_graph.py](revision/count_graph.py) | Decomposition on undirected and directed count graphs |
+| [legacy/model.py](legacy/model.py) | LocusConv and the shared contact and profile heads |
+| [legacy/poisson_fit.py](legacy/poisson_fit.py) and [legacy/nested_fit.py](legacy/nested_fit.py) | Poisson objectives and training controls, with study-specific input dependencies |
+| [demo/sources.json](demo/sources.json) | Example selection, seeds, folds and hashes |
+| [Electronic_tables.zip](Electronic_tables.zip) | Article tables, including events, errors, summary statistics and the method key |
+| [SOURCES.md](SOURCES.md) | Data provenance, package versions, method names and limits of the archive |
+| [core_check](core_check/) | Standard-library checks of the reported point estimates |
+
+The public inputs support the examples and analyses above. Full retraining or de novo inference on every reported chromosome would also require the complete processed training data and weight archive held by the authors. The two examples contain the parameter sets used for those examples. The electronic tables allow reconstruction of the reported comparisons across all study chromosomes.
+
+Keep Python assertions enabled and preserve line endings. The checks return a nonzero status on failure. The packages are installed separately from the offline analyses.
