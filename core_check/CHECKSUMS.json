@@ -1,0 +1,52 @@
+{
+  "files": {
+    "README.md": "695da4b3979e48c469bb20f1e8c4219589203ac4260e815030af24cf09ec170e",
+    "__main__.py": "1aecd2c41e4ef4439824ae8f90c41af9e5ad421b5f5565b008bb3f7d38256dd3",
+    "flights/month_01.csv": "51dd22ce06accc3653f08f3244c8a41d912c3a814dc2cf5658442afc5fb39676",
+    "flights/month_02.csv": "c7cacdbadb859cecb7af265d22d6414e956794555c27f979429ee16db828d352",
+    "flights/month_03.csv": "fc17970c4260a31eb4efaf20798eb7a2d5e8b18f6cb123e80cb6ebe1914d8e9b",
+    "flights/month_04.csv": "8b02a5b1c6cf3ba8f4b5e80c6f89102716d5e0c29a401ee2b948ea68edb57557",
+    "flights/month_05.csv": "595a3898ed3b93631f792388e487d0ada13c77f24d114834b1ef6d118479efae",
+    "flights/month_06.csv": "c6b16eb7b1b1adf46d10d9b8dc3856adec10f702cbd6d82b06f7794ef9297cde",
+    "flights/month_07.csv": "8982f6fa6b02862d8ad37f6d9e4618073a12e15875ae797decf70cd96cc917e5",
+    "flights/month_08.csv": "a3030ae228f1bda52599bbc213dc16769e0b394ec13d29dc8a616b251fa07121",
+    "flights/month_09.csv": "228b54c81748765f444f054fa3ef19394f9c91f1a040372f18a7d06f642ddd01",
+    "flights/month_10.csv": "fecaabc5d64249e99592b63c6b1690424dc4a6613be5e6cf9b5777c21ae54c85",
+    "flights/month_11.csv": "53ed3121753c5273da3d0924cf38a7a05cd57111c3d9ac5fd7f8f2630e45838d",
+    "flights/month_12.csv": "c532072e0ace7cfa0a97026c81dceb7ad063ca66d9eec559fb3b25da95ad1f98",
+    "flights/provenance.json": "4d0bce8bbd037f5ff1a5ad8bc58e5c0ab89365dfea1372e31f730bc2323f092b",
+    "inputs/by_map.csv": "424e1cc8598a58425a26f99f6613e747788a2c4df84c4d0d2a60ea9c4b584af8",
+    "inputs/calls.csv.gz": "b373adc4b52b22137c8f6aed73a5087a8810e8cb6db68594cf97f7b407b74aeb",
+    "inputs/counts.csv": "437a3623e4d5ef441f647f9980fe3fddd9c6ffd0a17ab026c345d0a4b5531241",
+    "inputs/held_out.csv": "f079f11f0094f5acaacdef569c31212d45a8fb8b8f197323a8eb8374f1722b1f",
+    "inputs/terms.csv": "1f83654bad7ab0dc46a9c63c5cafe0eb0a2f67b1dabf659ac798f5ec4410a052"
+  },
+  "source": {
+    "code_sha256": "bb6855596a52b580691bdd5b7d76e3643e48077e38fcaea121b3a5b064f5f2df",
+    "electronic_tables_sha256": "5cfb1d3c19a25da5c04db03855e137c65e3b80e6719cad09ae57c8b578ad5b80",
+    "models": [
+      "Off",
+      "Profiled",
+      "BinShare",
+      "BlockShape",
+      "BlockTotal",
+      "PairTotal",
+      "Margins",
+      "Poisson",
+      "Full",
+      "Linear",
+      "Normal",
+      "Template"
+    ],
+    "table_rows": {
+      "all_results": {
+        "event_rows": 185225,
+        "metric_rows": 572
+      },
+      "nested_results": {
+        "event_rows": 117919,
+        "metric_rows": 352
+      }
+    }
+  }
+}

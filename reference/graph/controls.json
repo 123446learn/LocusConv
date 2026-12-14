@@ -1,0 +1,68 @@
+{
+  "rejected": [
+    {
+      "case": "empty",
+      "margins": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reason": "empty total"
+    },
+    {
+      "case": "empty row",
+      "margins": [
+        0.0,
+        5.0,
+        2.0,
+        3.0
+      ],
+      "reason": "positive feasibility not certified on this support"
+    },
+    {
+      "case": "positive margins, forced zero",
+      "margins": [
+        5.0,
+        2.0,
+        3.0
+      ],
+      "reason": "positive feasibility not certified on this support"
+    }
+  ],
+  "rank_enumeration": [
+    {
+      "vertices": 2,
+      "nonempty_graphs": 1,
+      "constant_pair": 1
+    },
+    {
+      "vertices": 3,
+      "nonempty_graphs": 7,
+      "constant_pair": 7
+    },
+    {
+      "vertices": 4,
+      "nonempty_graphs": 63,
+      "constant_pair": 53
+    },
+    {
+      "vertices": 5,
+      "nonempty_graphs": 1023,
+      "constant_pair": 532
+    },
+    {
+      "vertices": 6,
+      "nonempty_graphs": 32767,
+      "constant_pair": 6933
+    }
+  ],
+  "graphs": 33861,
+  "maxima": {
+    "endpoint_invariance": 6.723510637129948e-13,
+    "grad_error": 2.0922445997939576e-09,
+    "hessian_error": 3.684124116887233e-10,
+    "add_error_per_count": 2.2227234298136467e-14,
+    "relative_residual": 2.7755575615628914e-14
+  }
+}

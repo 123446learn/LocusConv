@@ -1,0 +1,211 @@
+{
+  "url": "https://files.pythonhosted.org/packages/a1/6a/ce6fe2de399a54e1fc4c4b60c61987854974b936bab6d0f6444bc76939db/nycflights13-0.0.3.tar.gz",
+  "sha256": "d9ef2f5cf1bebca7e30b4daf69dcd7a8fd71f25b7196f5dc489879ad7e3e8a37",
+  "internal_path": "nycflights13-0.0.3/nycflights13/data/flights.csv.zip",
+  "raw_csv_sha256": "563db8f117faf6ffd76aa868099df37dfa78dc17b5ac6d3d9ea6476e051a0bc4",
+  "documentation": "https://nycflights13.tidyverse.org/reference/flights.html",
+  "archive": "nycflights13 0.0.3 (Python data distribution)",
+  "origin": [
+    "EWR",
+    "JFK",
+    "LGA"
+  ],
+  "destination": [
+    "ATL",
+    "ORD",
+    "BOS",
+    "MCO",
+    "FLL",
+    "LAX",
+    "CLT",
+    "MIA",
+    "SFO",
+    "DCA",
+    "DFW",
+    "DTW",
+    "RDU",
+    "TPA",
+    "PBI",
+    "IAH",
+    "DEN",
+    "MSP",
+    "IAD",
+    "SJU",
+    "Other"
+  ],
+  "unit": "One flight record, including those with missing departure time",
+  "january_rank": [
+    [
+      "ATL",
+      1396
+    ],
+    [
+      "ORD",
+      1269
+    ],
+    [
+      "BOS",
+      1245
+    ],
+    [
+      "MCO",
+      1175
+    ],
+    [
+      "FLL",
+      1161
+    ],
+    [
+      "LAX",
+      1159
+    ],
+    [
+      "CLT",
+      1058
+    ],
+    [
+      "MIA",
+      981
+    ],
+    [
+      "SFO",
+      889
+    ],
+    [
+      "DCA",
+      865
+    ],
+    [
+      "DFW",
+      806
+    ],
+    [
+      "DTW",
+      787
+    ],
+    [
+      "RDU",
+      733
+    ],
+    [
+      "TPA",
+      600
+    ],
+    [
+      "PBI",
+      597
+    ],
+    [
+      "IAH",
+      564
+    ],
+    [
+      "DEN",
+      563
+    ],
+    [
+      "MSP",
+      546
+    ],
+    [
+      "IAD",
+      490
+    ],
+    [
+      "SJU",
+      486
+    ],
+    [
+      "LAS",
+      459
+    ]
+  ],
+  "monthly": [
+    {
+      "month": 1,
+      "n": 27004,
+      "missing_departure_time": 521,
+      "zero_cells": 4
+    },
+    {
+      "month": 2,
+      "n": 24951,
+      "missing_departure_time": 1261,
+      "zero_cells": 4
+    },
+    {
+      "month": 3,
+      "n": 28834,
+      "missing_departure_time": 861,
+      "zero_cells": 4
+    },
+    {
+      "month": 4,
+      "n": 28330,
+      "missing_departure_time": 668,
+      "zero_cells": 3
+    },
+    {
+      "month": 5,
+      "n": 28796,
+      "missing_departure_time": 563,
+      "zero_cells": 3
+    },
+    {
+      "month": 6,
+      "n": 28243,
+      "missing_departure_time": 1009,
+      "zero_cells": 3
+    },
+    {
+      "month": 7,
+      "n": 29425,
+      "missing_departure_time": 940,
+      "zero_cells": 3
+    },
+    {
+      "month": 8,
+      "n": 29327,
+      "missing_departure_time": 486,
+      "zero_cells": 3
+    },
+    {
+      "month": 9,
+      "n": 27574,
+      "missing_departure_time": 452,
+      "zero_cells": 3
+    },
+    {
+      "month": 10,
+      "n": 28889,
+      "missing_departure_time": 236,
+      "zero_cells": 3
+    },
+    {
+      "month": 11,
+      "n": 27268,
+      "missing_departure_time": 233,
+      "zero_cells": 3
+    },
+    {
+      "month": 12,
+      "n": 28135,
+      "missing_departure_time": 1025,
+      "zero_cells": 3
+    }
+  ],
+  "files": {
+    "month_01.csv": "51dd22ce06accc3653f08f3244c8a41d912c3a814dc2cf5658442afc5fb39676",
+    "month_02.csv": "c7cacdbadb859cecb7af265d22d6414e956794555c27f979429ee16db828d352",
+    "month_03.csv": "fc17970c4260a31eb4efaf20798eb7a2d5e8b18f6cb123e80cb6ebe1914d8e9b",
+    "month_04.csv": "8b02a5b1c6cf3ba8f4b5e80c6f89102716d5e0c29a401ee2b948ea68edb57557",
+    "month_05.csv": "595a3898ed3b93631f792388e487d0ada13c77f24d114834b1ef6d118479efae",
+    "month_06.csv": "c6b16eb7b1b1adf46d10d9b8dc3856adec10f702cbd6d82b06f7794ef9297cde",
+    "month_07.csv": "8982f6fa6b02862d8ad37f6d9e4618073a12e15875ae797decf70cd96cc917e5",
+    "month_08.csv": "a3030ae228f1bda52599bbc213dc16769e0b394ec13d29dc8a616b251fa07121",
+    "month_09.csv": "228b54c81748765f444f054fa3ef19394f9c91f1a040372f18a7d06f642ddd01",
+    "month_10.csv": "fecaabc5d64249e99592b63c6b1690424dc4a6613be5e6cf9b5777c21ae54c85",
+    "month_11.csv": "53ed3121753c5273da3d0924cf38a7a05cd57111c3d9ac5fd7f8f2630e45838d",
+    "month_12.csv": "c532072e0ace7cfa0a97026c81dceb7ad063ca66d9eec559fb3b25da95ad1f98"
+  }
+}

@@ -1,0 +1,96 @@
+"""Vector rendering of measured inputs, trained activations and the contact readout."""
+from charting import *
+from metrics import calls
+def grid(a,z,lim=2.5):
+    pal=mc.LinearSegmentedColormap.from_list('act',['#BE5437','#F8E8D9','#F4F7FA','#90CACA','#006968'])
+    a.pcolormesh(z[::-1],vmin=-lim,vmax=lim,cmap=pal,linewidths=.01,edgecolors='face',antialiased=False)
+    a.set_axis_off()
+def triangle(a,pairs,values,lim,n):
+    i,j=pairs.T
+    x=(i+j+1)/2;y=(j-i)/2
+    a.set(xlim=(0,n),ylim=(0,n/2));a.set_axis_off()
+    a.add_patch(pa.Polygon([[0,0],[n/2,n/2],[n,0]],fc=MISSING,ec='none'))
+    polys=np.stack([x,y],1)[:,None,:]+np.array([[-.5,0],[0,.5],[.5,0],[0,-.5]])[None,:,:]
+    colors=HEAT(np.log1p(values)/lim)
+    a.add_collection(PolyCollection(polys,facecolors=colors,edgecolors=colors,linewidths=.014,antialiased=False))
+    a.plot([0,n],[0,0],lw=.4,c=AX)
+def fig2():
+    x=np.load(LOCAL/'encoder_example.npz')
+    f=canvas(300)
+    head(f,2,10,'A','Normal inputs')
+    head(f,145,10,'B','Local encoder')
+    head(f,301,10,'C','Symmetric pair decoder')
+    z=regional('RPE',True)
+    triangle(ax(f,5,33,108,34),x['pairs'],x['normal'],z['high'],80)
+    txt(f,59,26,'Normal Hi-C',8.25,INK,True,'center')
+    for r,color in enumerate([BLUE,TEAL,PURPLE,RUST,'#B38022',NAVY]):
+        a=ax(f,5,72+r*7.6,108,6.9)
+        v=x['tracks'][r];valid=x['masks'][r]>0
+        a.fill_between(np.arange(len(v)),v.min(),v,where=valid,color=color,lw=0)
+        a.plot(np.where(valid,v,np.nan),lw=.29,color=color)
+        a.set_xlim(0,len(v)-1);a.set_axis_off()
+    txt(f,59,127,'Six tracks and masks',8.1,GREY,align='center')
+    txt(f,59,139,'5 kb signal bins',7.7,GREY,align='center')
+    arrow(f,118,82,139,82,BLUE,1.2)
+    txt(f,211,26,'80 features per 25 kb bin',8.1,INK,True,'center')
+    for i in range(13):rect(f,147+i*10,40,9,9,('#A5CBE0' if 3<=i<=7 else '#E3EDF4'))
+    rect(f,176,38.5,51,12,'none',BLUE,.95)
+    seg(f,[(176,51),(201,61),(227,51)],BLUE,.7)
+    txt(f,211,68,'Width-5 convolution',8.15,BLUE,True,'center')
+    txt(f,211,81,'Two residual layers',8.1,GREY,align='center')
+    raw=x['node_enc'].T
+    grid(ax(f,147,91,130,29),raw)
+    for i,label,col in [(2,'i',TEAL),(13,'j',RUST)]:
+        xx=147+(i+.5)*130/16
+        rect(f,xx-4.1,89.9,8.2,31.2,'none',col,.8)
+        arrow(f,xx,131,xx,122,col,.8,hw=6)
+        txt(f,xx,137,label,8.9,col,True,'center')
+    txt(f,211,137,'32 channels',7.65,GREY,align='center')
+    arrow(f,281,104,296,104,BLUE,1.1)
+    txt(f,403,26,'Two bin vectors, 96 pair features',8.15,INK,True,'center')
+    for k,s in enumerate(['Sum','Abs. diff.','Product']):
+        txt(f,303,42+12*k,s,7.6,GREY)
+        grid(ax(f,339,37+12*k,149,9),x['pair'][k:k+1])
+    rect(f,302,82,92,35,'#EBF3FA')
+    rect(f,399,82,90,35,'#F3EFF7')
+    txt(f,348,92,'Contact head',8.15,BLUE,True,'center')
+    txt(f,444,92,'Coarse head',8.15,PURPLE,True,'center')
+    txt(f,348,106,'+ 266 features',7.9,BLUE,False,'center')
+    txt(f,444,106,'+ 20 if available',7.9,PURPLE,False,'center')
+    for xx in [348,444]:arrow(f,xx,72,xx,81,BLUE if xx<390 else PURPLE,.8,hw=5)
+    seg(f,[(348,118),(348,123),(444,123),(444,118)],GREY,.75)
+    arrow(f,396,123,396,129,GREY,.7,hw=5)
+    txt(f,396,137,'Add distance-specific log rate',8.15,INK,True,'center')
+    seg(f,[(3,152),(489,152)],FADE,.75)
+    head(f,2,166,'D','Two depletion libraries in training',9.55)
+    head(f,251,166,'E','Predicted contacts and boundaries',9.55)
+    arrow(f,396,145,396,157,TEAL,1.1,hw=6)
+    pairs=x['training_edges'];counts=x['training_counts'];lim=np.percentile(np.log1p(counts),98)
+    for j,name in enumerate(['T1','T2']):
+        triangle(ax(f,4+57*j,185,51,24),pairs,counts[:,j],lim,100)
+        txt(f,29.5+57*j,217,name,7.85,GREY,True,'center')
+    arrow(f,115,201,131,201,RUST,.95,hw=6)
+    txt(f,137,188,'Fit to raw counts',8.25,RUST,True)
+    txt(f,137,201,'and to balanced',8.15,INK)
+    txt(f,137,214,'profiles and slopes',8.15,INK)
+    rect(f,3,232,228,60,'#FBF4EF')
+    txt(f,10,241,'Three terms of the Poisson loss',8.4,INK,True)
+    for i,(label,detail,col) in enumerate([('Pair pattern','contacts at matched bin totals',TEAL),('Bin shares','each bin’s share of weighted ends',RUST),('Block total','distance-weighted count sum',NAVY)]):
+        txt(f,10,255+14*i,label,8.05,col,True)
+        txt(f,73,255+14*i,detail,8.05,INK)
+    seg(f,[(240,291),(240,181)],FADE,.8)
+    zz=z['Full'][z['sel']]
+    triangle(ax(f,252,187,100,43),x['pairs'],zz,z['high'],80)
+    txt(f,302,240,'Predicted CPM',8.1,INK,True,'center')
+    arrow(f,354,208,377,208,TEAL,1.1)
+    a=ax(f,381,186,106,44)
+    v=z['Full_10'];i=np.array([j for j in calls(v,z['valid_10']) if z['lo']<=j<z['hi']],dtype=int)
+    a.plot(z['pos'],v[z['sl']],color=TEAL,lw=1.25)
+    a.scatter((i+.5)*.025,v[i]-.065,color=RUST,s=16,marker='^',zorder=5)
+    a.set_xlim(z['limits']);a.set_axis_off()
+    txt(f,434,240,'Insulation minima',8.1,TEAL,True,'center')
+    txt(f,252,261,'Average fold rates and balance the map.',8.15,INK)
+    txt(f,252,275,'Average contacts crossing each window.',8.15,INK)
+    txt(f,252,289,'Inference uses normal inputs.',8.1,TEAL,True)
+    export(f,'Figure_2')
+if __name__=='__main__':fig2()

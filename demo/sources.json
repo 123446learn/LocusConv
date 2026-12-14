@@ -1,0 +1,54 @@
+{
+  "calibration_source_sha256": {
+    "1": "97232363aac731b648314a2ca52d63549dc9af5462f7437ea3a83d780b3c3f4c",
+    "2": "c99772349efe2002fe061575813d404387f33ce7072187d8c904ea03547adc01",
+    "3": "d4e2807f49613e515abc0c91a62ada1a150fb5d34e5aa851c05cb5a3423a4ed1"
+  },
+  "examples": [
+    {
+      "available": 2919,
+      "block": 9,
+      "chromosome_nodes": 2033,
+      "id": "RPE_chr22",
+      "pairs": 2919,
+      "source_sha256": "f64ffee0f2fc9c0fae5819a5f3206552ecb62a254685752057e39c5d5a236e93"
+    },
+    {
+      "available": 1961,
+      "block": 5,
+      "chromosome_nodes": 1869,
+      "id": "H9_chr21",
+      "pairs": 2294,
+      "source_sha256": "95f269338d201d54624ed76e277d9c4c41bd8edabfce7e815c324b70e92f66d5"
+    }
+  ],
+  "folds": [
+    1,
+    2,
+    3
+  ],
+  "method": "BlockShape",
+  "param_source_sha256": {
+    "fold1/BlockShape_s17.pt": "10999246cce774b808bf63765a860f5efc3ee72470e15b4b1aabf9a169c7c7cd",
+    "fold1/BlockShape_s29.pt": "192fc60bc65b3d3635d5f469989139b648c225a602de6e27718102462acc2cf7",
+    "fold1/BlockShape_s7.pt": "769829632ef4bc8dfa231e20fd2e638f385e0287428aa4ac93784200da4f46ae",
+    "fold2/BlockShape_s17.pt": "f5ce372939625bed21e24aa6e92ff60c05890dd63c03cd4cc17d9de3754eca05",
+    "fold2/BlockShape_s29.pt": "920f03d9a1e872b288bc539131ebb24b8e738ac15c9237f7bc536bac396dcdd7",
+    "fold2/BlockShape_s7.pt": "4001336c506ed90891f814d9fd75d808982ab934338e98c75d2f380a04c1f8b8",
+    "fold3/BlockShape_s17.pt": "0882c4d20ae4d9b461dc89e237f5af1b4f03fe23264dca908422fff9d8b37ed2",
+    "fold3/BlockShape_s29.pt": "3078762cc0669955e0ab44de00d23baaacd0e00d7590e1c18d66aaca8ac0a566",
+    "fold3/BlockShape_s7.pt": "d3d7b7eb3d7ccc37224b30b18640007fb1ca59ae1e6d5ffb486e71803f15784c"
+  },
+  "rule": "Take every supported pair in the lowest-index nonempty 100-bin block of the archived demonstration chromosomes. Keep the chromosome-wide node features for convolution. No label or predicted score enters selection.",
+  "score_code_sha256": {
+    "infer.py": "37dfc09962f85f2615c6f479d5c63e81382fe7338de25e7de30f1c05ba2b3dfc",
+    "model.py": "234b8fecec98fb376b85629af1527b7bbf3cfc84ce03a3e5f6140c07b88d2490",
+    "study.py": "157c2c17cc2becba27c4c3c51ec20d34313b33b36a590f307783854be000cdc6"
+  },
+  "seeds": [
+    7,
+    17,
+    29
+  ],
+  "terms": "pair patterns and bin shares (PB)"
+}
