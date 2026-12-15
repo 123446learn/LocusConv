@@ -59,6 +59,46 @@ python -B revision/extra_figures.py "computed/transfer" "computed/figures"
 
 The interval command runs the original analysis in `legacy/nested_effects.py`. It resamples spatial groups within each chromosome 10,000 times and compares the 11 reconstructed tables against the archive. The 432 conditional effects and 108 mean effects include pointwise and simultaneous intervals. The transfer command checks graph dimensions, numerical projections, gradients, chronological forecasts, matched settings and chromosome omissions. The final command renders Figures S1 and S3.
 
+## Sensitivity analyses (Section S9)
+
+[Sensitivity_checks.zip](Sensitivity_checks.zip) contains the new analysis scripts, scores, block and event counts, numerical checks and fixed genomic windows. Training logs identify the 27 two-scale CNN fits by checksums. Full training data, model parameters and chromosome-level inputs are held separately. The archive is independent of the main checks above.
+
+### Quick verification
+
+From the repository root, use Python 3.11 or later. Extract the checks into a fresh folder. No weights or downloads are needed for the score checks.
+
+```bash
+python -B verify_release.py
+python -m zipfile -e Sensitivity_checks.zip sensitivity
+python -B sensitivity/verify_scores.py
+```
+
+This checks 264 two-scale scores including display ensembles and 2,268 scores for the input-depth experiment. Tables S14 and S15 average chromosome-by-seed scores after averaging rates across folds. The extra ensemble scores do not enter either table.
+
+### Recreate the tables, spatial intervals and figure
+
+Use the repository environment in requirements.txt. Run these commands in a working copy. The last command uses the two windows supplied in the archive and the drawing utilities in legacy.
+
+```bash
+python -B sensitivity/results.py
+python -B sensitivity/cnn_intervals.py
+python -B sensitivity/transport.py Electronic_tables.zip
+python -B sensitivity/figure.py
+```
+
+| Analysis | Inputs and outputs inside sensitivity | Check |
+| --- | --- | --- |
+| S9.1, transport | transport.csv | Normalized KL and Poisson pair loss agree to numerical precision on 48 forecasts and one toy table. |
+| S9.2, Table S14 | cnn/scores.csv, cnn/blocks.csv, S14.csv, cnn_intervals.csv, cnn_groups.csv | At 250 kb, adding pairs to structural training gives +3.57 F1 points in RPE and +3.70 in H9. |
+| S9.3, Table S15 | depth_scores.csv, draws.csv, depth_draws.csv, S15.csv | At 250 kb, pairs gain 2.16 points on average across 20 thinnings of C5. Adding shares changes F1 by −1.30 points. |
+| Fig. S4 | cnn/RPE_panel.npz, cnn/H9_panel.npz, cnn_seed.csv, depth_draws.csv | figure.py writes Figure_S4.pdf and Figure_S4.png. |
+
+The CNN intervals reuse legacy/analyse.py with the same random streams as the factorial analysis. The procedure draws spatial groups within each chromosome 10,000 times. It uses matched counts across all methods and seeds, with 10 Mb groups and a second analysis using 2.5 Mb groups. Each simultaneous interval family covers the two successive contrasts within one study, half-window and group size. The thinning SD describes repeated draws of one RPE library.
+
+See the extracted README.md for the archive layout and requirements for full training or inference. The original electronic tables and the two examples are unchanged.
+
+Browse [the code](sensitivity_code/) or [the result tables](sensitivity_results/) directly. Use the archive for computation because it also includes the required block counts and figure inputs.
+
 ## What the files contain
 
 | File | Purpose |
