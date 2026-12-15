@@ -1,0 +1,62 @@
+[
+  {
+    "accession": "GSM5899605",
+    "input": "GSM5899608",
+    "marker": "CTCF"
+  },
+  {
+    "accession": "GSM5899607",
+    "input": "GSM5899608",
+    "marker": "RAD21"
+  },
+  {
+    "accession": "GSM5899617",
+    "input": "GSM5899618",
+    "marker": "RAD21"
+  },
+  {
+    "accession": "GSM5899621",
+    "input": "GSM5899618",
+    "marker": "CTCF"
+  },
+  {
+    "accession": "GSM5899629",
+    "input": "GSM5899638",
+    "marker": "H3K27ac"
+  },
+  {
+    "accession": "GSM5899632",
+    "input": "GSM5899638",
+    "marker": "H3K36me3"
+  },
+  {
+    "accession": "GSM5899635",
+    "input": "GSM5899638",
+    "marker": "H3K4me3"
+  },
+  {
+    "accession": "GSM7011760",
+    "input": "GSM5899654",
+    "marker": "H3K27ac"
+  },
+  {
+    "accession": "GSM7011762",
+    "input": "GSM5899654",
+    "marker": "H3K27me3"
+  },
+  {
+    "accession": "GSM7011764",
+    "input": "GSM5899654",
+    "marker": "H3K36me3"
+  },
+  {
+    "accession": "GSM7011766",
+    "input": "GSM5899654",
+    "marker": "RAD21"
+  },
+  {
+    "accession": "GSM5899641",
+    "input": "GSM5899644",
+    "marker": "H3K27me3"
+  }
+]

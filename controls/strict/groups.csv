@@ -1,0 +1,13 @@
+study,group_mb,chrom,groups,blocks
+RPE,10,chr1,22,84
+RPE,10,chr12,14,51
+RPE,10,chr15,8,28
+RPE,10,chr17,9,28
+RPE,10,chr21,4,11
+RPE,10,chr22,3,11
+RPE,2.5,chr1,84,84
+RPE,2.5,chr12,51,51
+RPE,2.5,chr15,28,28
+RPE,2.5,chr17,28,28
+RPE,2.5,chr21,11,11
+RPE,2.5,chr22,11,11

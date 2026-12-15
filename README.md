@@ -59,6 +59,10 @@ python -B revision/extra_figures.py "computed/transfer" "computed/figures"
 
 The interval command runs the original analysis in `legacy/nested_effects.py`. It resamples spatial groups within each chromosome 10,000 times and compares the 11 reconstructed tables against the archive. The 432 conditional effects and 108 mean effects include pointwise and simultaneous intervals. The transfer command checks graph dimensions, numerical projections, gradients, chronological forecasts, matched settings and chromosome omissions. The final command renders Figures S1 and S3.
 
+## RPE training-chromosome controls
+
+[Download the scores and code](RPE_controls.zip) or inspect [the protocol](controls/README.md), [mean scores](controls/strict/means.csv) and [paired spatial intervals](controls/strict/intervals.csv). Extract the archive and run `python -B strict_ci.py` next to its README to check the single-seed F1 estimates and 10,000-draw contrasts without weights. This follow-up refits normal transforms on chromosomes 4 and 11. It includes distance-matched shuffling, equal library rates and two dispersion changes.
+
 ## Sensitivity analyses (Section S9)
 
 [Sensitivity_checks.zip](Sensitivity_checks.zip) contains the new analysis scripts, scores, block and event counts, numerical checks and fixed genomic windows. Training logs identify the 27 two-scale CNN fits by checksums. Full training data, model parameters and chromosome-level inputs are held separately. The archive is independent of the main checks above.
