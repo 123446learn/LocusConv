@@ -4,6 +4,12 @@ Reproduction code for *Decomposing Poisson supervision on count graphs for chrom
 
 Which part of a contact count helps locate a boundary? We distinguish the choice of partners, the share of contacts at each endpoint and the total number of contacts in a block. Eight training objectives switch these terms on and off while keeping the encoder and structural targets fixed. A second example applies the same decomposition to a directed graph of airline routes.
 
+## Transfer, target adaptation and count graphs
+
+[Reproduce the transfer and graph analyses](replication/README.md) from packaged score tables. This includes frozen and adapted normal-state comparisons, the graph examples, airline forecasts, standalone plotting code and the training sources.
+
+    python -B replication/check_transfer.py --out computed/transfer
+
 ## Verify the main results
 
 Run these commands from the repository root. Python 3.11 or later is enough for the first two commands. They work offline and do not write output files.
